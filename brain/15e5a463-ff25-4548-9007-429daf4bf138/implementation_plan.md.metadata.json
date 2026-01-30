@@ -1,0 +1,5 @@
+{
+  "artifactType":  "ARTIFACT_TYPE_IMPLEMENTATION_PLAN",
+  "summary":  "Plan to switch LLM provider from OpenAI to Google Gemini API across all services.",
+  "updatedAt":  "2026-01-13T11:06:49.220795500Z"
+}

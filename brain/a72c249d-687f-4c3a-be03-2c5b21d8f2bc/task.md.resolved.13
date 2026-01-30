@@ -1,0 +1,19 @@
+# Tasks
+
+- [x] Create File List & Plan <!-- id: 0 -->
+- [x] [pyproject.toml](file:///c:/Users/daiki/.gemini/antigravity/pyproject.toml) (Setuptools) <!-- id: 1 -->
+- [x] CLI Backbone (`src/weekly_reporter/`) <!-- id: 2 -->
+    - [x] `config.py` (Pydantic model for `orders`, `ads`, `customers` paths)
+    - [x] `main.py` (Typer app with `report` callback and subcommands)
+- [x] Sample Data & Config <!-- id: 3 -->
+    - [x] `config_examples/sample.yml`
+    - [x] `sample_data/orders_ok.csv`
+    - [x] `sample_data/ads_ok.csv`
+    - [x] `sample_data/customers_ok.csv`
+- [/] Logic Implementation <!-- id: 6 -->
+    - [ ] Update `models.py` (Order, Ad, Customer)
+    - [ ] Update `validator.py` (Validate all sources)
+    - [ ] Update `generator.py` (Aggregate and write Excel)
+- [ ] Documentation (`README.md`) <!-- id: 4 -->
+- [ ] Tests (`tests/`) <!-- id: 5 -->
+    - [ ] Update `test_basic.py`

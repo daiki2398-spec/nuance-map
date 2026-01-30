@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+python-dotenv
+pinecone
+google-generativeai
+pydantic
+requests
+json_repair
+stripe

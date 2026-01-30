@@ -1,0 +1,24 @@
+# Tasks
+
+- [ ] Analyze `docs/SPEC.md` <!-- id: 0 -->
+- [ ] Create Implementation Plan <!-- id: 1 -->
+- [ ] Project Structure Setup <!-- id: 2 -->
+    - [ ] `pyproject.toml` (poetry/pdm/setuptools?)
+    - [ ] Directory structure (`src`, `tests`, `data`, `config`, `docs`)
+- [ ] Core Logic Implementation <!-- id: 3 -->
+    - [ ] Data loading (CSV/Excel?)
+    - [ ] Validation logic
+    - [ ] Report generation logic (Excel)
+- [ ] CLI Implementation (`typer`) <!-- id: 4 -->
+    - [ ] `validate` command
+    - [ ] `dry-run` command
+    - [ ] `generate` command
+    - [ ] `init` or config setup (if needed)
+- [ ] Sample Data & Config <!-- id: 5 -->
+    - [ ] `sample_data/`
+    - [ ] `config_examples/`
+- [ ] Testing <!-- id: 6 -->
+    - [ ] Unit tests
+    - [ ] Integration tests
+- [ ] Documentation <!-- id: 7 -->
+    - [ ] `README.md`

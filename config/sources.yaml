@@ -1,0 +1,13 @@
+sources:
+  - name: "Reuters Tech"
+    url: "http://feeds.reuters.com/reuters/technologyNews"
+    category: "Technology"
+  - name: "Reuters Politics"
+    url: "http://feeds.reuters.com/Reuters/PoliticsNews"
+    category: "Politics"
+  - name: "TechCrunch"
+    url: "https://techcrunch.com/feed/"
+    category: "Technology"
+  - name: "BBC World"
+    url: "http://feeds.bbci.co.uk/news/world/rss.xml"
+    category: "General"

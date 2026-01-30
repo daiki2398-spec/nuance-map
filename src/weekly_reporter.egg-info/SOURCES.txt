@@ -1,0 +1,15 @@
+README.md
+pyproject.toml
+src/weekly_reporter/__init__.py
+src/weekly_reporter/config.py
+src/weekly_reporter/generator.py
+src/weekly_reporter/main.py
+src/weekly_reporter/models.py
+src/weekly_reporter/utils.py
+src/weekly_reporter/validator.py
+src/weekly_reporter.egg-info/PKG-INFO
+src/weekly_reporter.egg-info/SOURCES.txt
+src/weekly_reporter.egg-info/dependency_links.txt
+src/weekly_reporter.egg-info/requires.txt
+src/weekly_reporter.egg-info/top_level.txt
+tests/test_basic.py

@@ -1,0 +1,181 @@
+[
+    {
+        "id": "get_verb",
+        "word": "get",
+        "pos": "verb",
+        "core_image": "自分の方へ動かす (General movement towards self)",
+        "nuance_vector": {
+            "formality": 2,
+            "softness": 5,
+            "temperature": 5
+        },
+        "contexts": [
+            "casual",
+            "daily",
+            "friends"
+        ],
+        "negative_contexts": [
+            "academic",
+            "legal",
+            "official"
+        ],
+        "example_sentence": "I need to get some sleep.",
+        "hex_color": "#4CAF50",
+        "synonym_group_id": "obtain_synonyms"
+    },
+    {
+        "id": "take_verb",
+        "word": "take",
+        "pos": "verb",
+        "core_image": "自分の意志で掴み取る (Active grasping)",
+        "nuance_vector": {
+            "formality": 3,
+            "softness": 3,
+            "temperature": 4
+        },
+        "contexts": [
+            "casual",
+            "decision",
+            "action"
+        ],
+        "negative_contexts": [
+            "passive_receiving"
+        ],
+        "example_sentence": "I'll take the risk.",
+        "hex_color": "#FF9800",
+        "synonym_group_id": "obtain_synonyms"
+    },
+    {
+        "id": "obtain_verb",
+        "word": "obtain",
+        "pos": "verb",
+        "core_image": "努力して手に入れる (Effortful acquisition)",
+        "nuance_vector": {
+            "formality": 8,
+            "softness": 4,
+            "temperature": 3
+        },
+        "contexts": [
+            "business",
+            "formal",
+            "written"
+        ],
+        "negative_contexts": [
+            "casual_chat",
+            "kids"
+        ],
+        "example_sentence": "Further information can be obtained from the website.",
+        "hex_color": "#3F51B5",
+        "synonym_group_id": "obtain_synonyms"
+    },
+    {
+        "id": "acquire_verb",
+        "word": "acquire",
+        "pos": "verb",
+        "core_image": "徐々に獲得して自分のものにする (Gradual accumulation)",
+        "nuance_vector": {
+            "formality": 7,
+            "softness": 5,
+            "temperature": 3
+        },
+        "contexts": [
+            "business",
+            "skills",
+            "assets"
+        ],
+        "negative_contexts": [
+            "quick_action"
+        ],
+        "example_sentence": "The company acquired a new branch.",
+        "hex_color": "#673AB7",
+        "synonym_group_id": "obtain_synonyms"
+    },
+    {
+        "id": "gain_verb",
+        "word": "gain",
+        "pos": "verb",
+        "core_image": "利益や価値を増やす (Increase in value)",
+        "nuance_vector": {
+            "formality": 6,
+            "softness": 6,
+            "temperature": 6
+        },
+        "contexts": [
+            "positive_outcome",
+            "weight",
+            "experience"
+        ],
+        "negative_contexts": [
+            "tangible_object_transfer"
+        ],
+        "example_sentence": "She gained a lot of experience.",
+        "hex_color": "#00BCD4",
+        "synonym_group_id": "obtain_synonyms"
+    },
+    {
+        "id": "procure_verb",
+        "word": "procure",
+        "pos": "verb",
+        "core_image": "苦労して調達する (Careful procurement)",
+        "nuance_vector": {
+            "formality": 9,
+            "softness": 2,
+            "temperature": 2
+        },
+        "contexts": [
+            "logistics",
+            "military",
+            "supply"
+        ],
+        "negative_contexts": [
+            "daily",
+            "emotional"
+        ],
+        "example_sentence": "He managed to procure a ticket.",
+        "hex_color": "#607D8B",
+        "synonym_group_id": "obtain_synonyms"
+    },
+    {
+        "id": "fetch_verb",
+        "word": "fetch",
+        "pos": "verb",
+        "core_image": "行って取ってくる (Go and bring back)",
+        "nuance_vector": {
+            "formality": 4,
+            "softness": 6,
+            "temperature": 5
+        },
+        "contexts": [
+            "casual",
+            "physical_action"
+        ],
+        "negative_contexts": [
+            "abstract_concepts"
+        ],
+        "example_sentence": "Could you fetch me a glass of water?",
+        "hex_color": "#8BC34A",
+        "synonym_group_id": "obtain_synonyms"
+    },
+    {
+        "id": "snatch_verb",
+        "word": "snatch",
+        "pos": "verb",
+        "core_image": "ひったくる (Quick, aggressive grab)",
+        "nuance_vector": {
+            "formality": 3,
+            "softness": 1,
+            "temperature": 8
+        },
+        "contexts": [
+            "action",
+            "negative",
+            "urgent"
+        ],
+        "negative_contexts": [
+            "polite_request"
+        ],
+        "example_sentence": "The thief snatched her purse.",
+        "hex_color": "#F44336",
+        "synonym_group_id": "obtain_synonyms"
+    }
+]

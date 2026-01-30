@@ -1,0 +1,53 @@
+# Implementation Plan - NQIS Phase 2 (Automation)
+
+## Goal Description
+Automate the news collection and processing loop.
+Instead of manual URL input, the system will fetch news from RSS feeds, filter duplicates, score them, and generate drafts daily.
+
+## User Review Required
+> [!IMPORTANT]
+> **Dependencies**: Will add `feedparser` for RSS and `scikit-learn`/`numpy` (or just array ops) for simple cosine similarity, plus `chromadb` or `faiss-cpu` if we want a proper vector store. **Recommendation**: For MVP, we will use local in-memory embeddings with `numpy` or `faiss-cpu` if complexity implies it, but given "Vector Clustering" requirement, `langchain-community` with a local vectorstore is best.
+> **Configuration**: A `config/sources.yaml` file will be created to manage RSS feeds.
+
+## Proposed Changes
+
+### Configuration
+#### [MODIFY] [pyproject.toml](file:///c:/Users/daiki/.gemini/antigravity/pyproject.toml)
+- Add: `feedparser`, `pyyaml`, `schedule`.
+- Optional: `faiss-cpu` or `chromadb` and `langchain-community` for vector operations.
+
+#### [NEW] [config/sources.yaml](file:///c:/Users/daiki/.gemini/antigravity/config/sources.yaml)
+- List of RSS URLs (e.g., Reuters, BBC, TechCrunch).
+
+### Source Code (`src/nqis`)
+#### [NEW] [feed_manager.py](file:///c:/Users/daiki/.gemini/antigravity/src/nqis/feed_manager.py)
+- `fetch_feeds(sources_file: str) -> List[ArticleMetadata]`:
+    - Parses RSS feeds.
+    - Extracts title, link, summary, published_date.
+
+#### [NEW] [deduplicator.py](file:///c:/Users/daiki/.gemini/antigravity/src/nqis/deduplicator.py)
+- `deduplicate_articles(articles: List[ArticleMetadata]) -> List[ArticleMetadata]`:
+    - Uses OpenAI Embeddings to vectorize headlines/summaries.
+    - Clusters similar articles (cosine similarity threshold).
+    - Returns unique representative articles.
+
+#### [NEW] [scheduler.py](file:///c:/Users/daiki/.gemini/antigravity/src/nqis/scheduler.py)
+- `run_daily_loop()`:
+    - 1. Fetch Feeds.
+    - 2. Deduplicate.
+    - 3. Filter (Blocklist - Phase 1 logic + new blocklist).
+    - 4. Score (Problem-Fertility).
+    - 5. Generate Drafts (Top N).
+    - 6. Notify (Print to console / Save to file).
+
+#### [MODIFY] [main.py](file:///c:/Users/daiki/.gemini/antigravity/src/nqis/main.py)
+- Add command `auto`: Starts the scheduler or runs one automated pass (`--once`).
+
+## Verification Plan
+
+### Automated Tests
+- Test RSS parsing with a mock XML feed.
+- Test deduplication logic with two identical headlines.
+
+### Manual Verification
+- Run `nqis auto --once` and check if it pulls from configured RSS, dedups, and creates drafts.

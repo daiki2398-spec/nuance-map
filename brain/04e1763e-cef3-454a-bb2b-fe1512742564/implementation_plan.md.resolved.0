@@ -1,0 +1,43 @@
+# Implementation Plan - Phase 0: MVP Setup
+
+# Goal Description
+Initialize the PumpPulse project structure, setting up the foundation for the specialized AI crypto anomaly detection system. The goal is to establish the backend (FastAPI), database (TimescaleDB, Redis), and frontend (Next.js) environments, ensuring they can communicate via Docker Compose.
+
+## User Review Required
+> [!IMPORTANT]
+> - Confirming the choice of **FastAPI** for backend and **Next.js** for frontend as per PRD.
+> - **TimescaleDB** and **Redis** will be used for persistence and caching.
+> - **TA-Lib** is a critical dependency for technical analysis; ensure the Docker environment supports it.
+
+## Proposed Changes
+
+### Project Root
+#### [NEW] [docker-compose.yml](file:///C:/Users/daiki/.gemini/antigravity/playground/tachyon-ride/docker-compose.yml)
+- Define services: `backend`, `frontend`, `timescaledb`, `redis`.
+- Configure networks and volumes.
+
+### Backend (Python/FastAPI)
+#### [NEW] [backend/Dockerfile](file:///C:/Users/daiki/.gemini/antigravity/playground/tachyon-ride/backend/Dockerfile)
+- Python 3.11 base image.
+- Installation of TA-Lib and dependencies.
+#### [NEW] [backend/requirements.txt](file:///C:/Users/daiki/.gemini/antigravity/playground/tachyon-ride/backend/requirements.txt)
+- `fastapi`, `uvicorn`, `ccxt`, `pandas`, `ta-lib`, `asyncpg`, `databases`, `redis`.
+#### [NEW] [backend/app/main.py](file:///C:/Users/daiki/.gemini/antigravity/playground/tachyon-ride/backend/app/main.py)
+- Basic health check endpoint.
+- Database connection lifecycle management.
+
+### Frontend (Next.js)
+#### [NEW] [frontend/package.json](file:///C:/Users/daiki/.gemini/antigravity/playground/tachyon-ride/frontend/package.json)
+- Next.js 14+, Tailwind CSS, Shadcn/ui dependencies.
+#### [NEW] [frontend/Dockerfile](file:///C:/Users/daiki/.gemini/antigravity/playground/tachyon-ride/frontend/Dockerfile)
+- Node.js based build instructions.
+
+## Verification Plan
+
+### Automated Tests
+- Run `docker-compose up --build` to verify all containers start successfully.
+- Curl the backend health endpoint: `curl http://localhost:8000/health`.
+- Access the frontend at `http://localhost:3000`.
+
+### Manual Verification
+- Check Docker logs to ensure successful DB connections.

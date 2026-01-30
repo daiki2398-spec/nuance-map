@@ -1,0 +1,17 @@
+{
+  "article_url": "https://wired.jp/article/ai-models-keep-learning-after-training-research/",
+  "source": "Wired Japan",
+  "published_date": "2026-01-16T09:00:00+09:00",
+  "score_data": {
+    "value_conflict_score": 25,
+    "institutional_implication_score": 25,
+    "power_asymmetry_score": 20,
+    "uncertainty_score": 15,
+    "daily_connection_score": 15,
+    "pollution_risk_penalty": 0,
+    "total_score": 100,
+    "reasoning": "The article scores maximum points because it deals with the core philosophical challenge of AI: autonomous self-improvement leading potentially to superintelligence, independent of human guidance. This raises profound value conflicts (autonomy of creation vs. human safety/control), requires completely new institutional frameworks (governance of non-human generated knowledge), introduces extreme power asymmetry (Humanity vs. Superintelligence), and is highly uncertain (how to verify 'correctness' in complex, non-mathematical tasks). The potential shift to self-learning AI will fundamentally reshape global society and daily life."
+  },
+  "generated_at": "2026-01-24T15:52:26.558027",
+  "draft_file": "draft.md"
+}

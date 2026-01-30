@@ -1,0 +1,73 @@
+# Nuance Map: 技術仕様書 & データベース設計書 (Rev 2)
+
+## 1. プロジェクト・ミッション (再定義)
+
+**「意味」ではなく「感覚」をインストールする。**
+英語学習者が直面する「似た単語の違いがわからない」「使い分けられない」という課題を解決するため、単なる辞書的な定義ではなく、**語源・感覚（クオリア）・実用例**の観点から言葉の差異を可視化・言語化し、脳に直接インストールする学習プラットフォーム。
+
+## 2. システムアーキテクチャ概要 (Updates)
+
+ユーザーが単語を検索すると、その単語だけでなく「文脈的に類似する単語群」を即座に提示し、それぞれの**違い**を以下の3層で解説するシステム。
+
+1.  **Etymology (語源)**: 言葉の成り立ちから来る「根本的なイメージ」
+2.  **Qualia (感覚)**: 硬さ、熱量、方向性（ベクトル）のビジュアル化
+3.  **Practicality (実践)**: 実際の会話やビジネスシーンでの使い分け例文
+
+### 機能要件
+*   **Contextual Thesaurus Search**: 単語検索 → 類似語グループの提示。
+*   **Comparative Insight Card**: 各単語のカードを並べて表示し、違いを一目で理解させるUI。
+*   **Generative Example Engine**: ユーザーの状況に合わせて「その単語ならでは」の例文を生成。
+
+## 3. データベース設計 (Schema Design Update)
+
+Pinecone (Vector DB) + Document Store (JSON/NoSQL)
+
+#### Metadata Schema Detail (Revised)
+
+```json
+{
+  "id": "acquire_verb",
+  "word": "acquire",
+  "pos": "verb",
+  
+  // 1. Core Image & Etymology (Why distinct?)
+  "core_image": "徐々に獲得して自分のものにする (Gradual accumulation)",
+  "etymology": "Latin 'ad-'(to) + 'quaerere'(seek). 探し求めるプロセスに重点。",
+  
+  // 2. Comparative Explanation (The 'Aha!' text)
+  "nuance_difference": "'Get'よりも能動的で時間がかかるプロセス。「買収」や「習得」など、価値あるものを努力して手に入れるニュアンス。",
+  
+  // 3. Visual Parameters (Qualia)
+  "nuance_vector": {
+    "formality": 7,  // 1-10
+    "softness": 5,   // 1-10
+    "temperature": 3 // 1-10
+  },
+  
+  // 4. Practical Application
+  "contexts": ["business", "skills", "assets"],
+  "collocations": ["acquire skills", "acquire a target", "acquire knowledge"],
+  "example_sentence": "The company acquired a new branch.",
+  
+  "synonym_group_id": "obtain_synonyms"
+}
+```
+
+## 4. UI/UX デザイン方針 (Revised)
+
+*   **Main View**: "Slider"はあくまで補助ツールとし、メインは**「比較カードリスト (Comparison Cards)」**とする。
+*   **Search Flow**:
+    1.  ユーザーが "Get" と入力。
+    2.  システムは "Get" が含まれる類義語グループ (Obtain, Acquire, Take...) を展開。
+    3.  各単語のカードが並び、それぞれの「コア・イメージ」と「語源」が表示される。
+    4.  カードをクリックすると、詳細な「使い分け解説」と「例文」が展開される。
+
+## 5. Phase 1 Revised Plan: 比較・解説機能の実装
+
+前回のスライダーUIに加え、以下のデータと表示機能を追加する。
+*   **データ拡張**: `etymology`, `nuance_difference` をデータセットに追加。
+*   **UI改修**: スライダー操作による変化だけでなく、**「全単語を並べて比較するモード」**を追加。各単語のカードに解説文を表示。
+
+---
+## User Review Required
+*   **解説の深さ**: 語源やニュアンスの解説は、日本語で「短く直感的」に書くか、「詳しく論理的」に書くか。今回は**「直感的（一言で言うと何か）」**を優先設計とします。

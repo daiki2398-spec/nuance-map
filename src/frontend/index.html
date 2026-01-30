@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuance Map | Dictionary</title>
+    <!-- Vite handles CSS import via main.js usually, but keeping link is fine if it exists -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- Login Modal (Hidden by default) -->
+        <div id="login-modal" style="
+            display: none; 
+            position: fixed; 
+            top: 0; left: 0; 
+            width: 100%; height: 100%; 
+            background: rgba(0,0,0,0.5); 
+            z-index: 2000;
+            justify-content: center; 
+            align-items: center;
+        ">
+            <div
+                style="background: white; padding: 2rem; border-radius: 12px; width: 300px; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+                <h3 style="margin-top: 0;">Sign In</h3>
+                <input type="email" id="email-input" placeholder="Email"
+                    style="width: 100%; padding: 0.8rem; margin-bottom: 0.5rem; border: 1px solid #ddd; border-radius: 8px;">
+                <input type="password" id="password-input" placeholder="Password"
+                    style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; border: 1px solid #ddd; border-radius: 8px;">
+
+                <button id="login-submit-btn"
+                    style="width: 100%; padding: 0.8rem; background: #2563eb; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">
+                    Login / Sign Up
+                </button>
+                <div id="login-msg" style="margin-top: 1rem; color: red; font-size: 0.8rem;"></div>
+                <button id="close-modal"
+                    style="margin-top: 0.5rem; background: none; border: none; color: #666; cursor: pointer; width: 100%;">Close</button>
+            </div>
+        </div>
+
+        <header>
+            <div style="position: absolute; top: 1rem; right: 1rem;">
+                <button id="auth-btn" style="
+                    background: white; 
+                    border: 1px solid #e2e8f0; 
+                    padding: 0.5rem 1.2rem; 
+                    border-radius: 20px; 
+                    cursor: pointer;
+                    font-size: 0.9rem;
+                    color: #64748b;
+                    transition: all 0.2s;
+                ">Login / Sign in</button>
+            </div>
+
+            <div class="title-area">
+                <h1>Nuance Map</h1>
+                <div class="subtitle">言葉の「温度」と「距離感」を可視化する</div>
+            </div>
+
+            <div class="search-container" style="display: flex; gap: 0.5rem;">
+                <input type="text" id="search-bar" class="search-bar" placeholder="単語を検索... (Type 'get', 'say', 'see')">
+                <button id="search-btn" style="
+                    background: #2563eb; 
+                    color: white; 
+                    border: none; 
+                    padding: 0 1.5rem; 
+                    border-radius: 50px; 
+                    cursor: pointer;
+                    font-weight: bold;
+                    transition: transform 0.2s;
+                    box-shadow: 0 4px 6px rgba(37, 99, 235, 0.2);
+                ">検索</button>
+            </div>
+        </header>
+
+        <main>
+            <div id="empty-state" class="state-message">
+                <p>調べたい単語を入力してください。<br>現在収録されている単語グループ:</p>
+                <div id="suggestion-tags" class="suggestion-tags">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <div id="results-area" class="results-area hidden">
+                <!-- Populated by JS -->
+            </div>
+        </main>
+    </div>
+    <script type="module" src="./main.js"></script>
+</body>
+
+</html>

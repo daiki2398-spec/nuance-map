@@ -1,0 +1,54 @@
+# Nuance Map Phase 2: Real Backend Implementation Plan
+
+## 1. System Architecture (Backend)
+
+We will transition from a static JSON file to a dynamic RAG system.
+
+```mermaid
+graph TD
+    Client[Web Frontend] -->|GET /search?q=word| API[FastAPI Server]
+    API -->|1. Check Cache| Redis[Redis/Cache (Optional)]
+    API -->|2. Generate Embedding| Model[Embedding Model (OpenAI/Gemini)]
+    API -->|3. Vector Search| DB[Pinecone Vector DB]
+    DB -- Returns Context --> API
+    API -->|4. Synthesis (If needed)| LLM[LLM (GPT-4o/Gemini)]
+    LLM -- Returns JSON --> API
+    API -- Returns JSON --> Client
+```
+
+## 2. Component Details
+
+### A. Infrastructure (Pinecone)
+*   **Index Name**: `nuance-map-v1`
+*   **Dimension**: 1536 (OpenAI `text-embedding-3-small`)
+*   **Metric**: Cosine
+
+### B. Backend (FastAPI)
+*   **Location**: `src/backend`
+*   **Endpoints**:
+    *   `GET /health`: Health check
+    *   `GET /search`: Main search logic.
+        *   Input: `q` (query string)
+        *   Output: JSON matching the Phase 1 schema (Main Card + Comparison List).
+
+### C. Data Pipeline (The "Infinite Data" Engine)
+Instead of pre-generating everything, we will use a **"Lazy Generation"** or **"Pre-seed"** strategy.
+1.  **Search**: Check if the word exists in Pinecone.
+2.  **Hit**: Return data immediately.
+3.  **Miss**:
+    *   (Real-time): Call LLM to generate "Nuance Map Data" on the fly for the requested word.
+    *   (Async): Save the generated data to Pinecone for future hits.
+    *   *Note: For Phase 2 startup, we will just pre-seed 500-1000 common words.*
+
+## 3. Tech Stack
+*   **Language**: Python 3.9+
+*   **Framework**: FastAPI
+*   **Vector DB**: Pinecone (Serverless)
+*   **LLM/Embeddings**: OpenAI (preferred for stability) or Google Gemini (if user prefers).
+
+## 4. Execution Steps
+1.  **Setup Keys**: User must provide `PINECONE_API_KEY` and `OPENAI_API_KEY`.
+2.  **Init DB**: Script to create index.
+3.  **Seed Data**: Script to generate & upsert initial ~100 words.
+4.  **API Build**: Simple FastAPI server.
+5.  **Connect**: Update [app.js](file:///c:/Users/daiki/.gemini/antigravity/src/nuance_map/web/app.js) to fetch from `localhost:8000/search` instead of local [data.js](file:///c:/Users/daiki/.gemini/antigravity/src/nuance_map/web/data.js).

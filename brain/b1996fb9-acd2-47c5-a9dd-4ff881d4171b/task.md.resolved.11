@@ -1,0 +1,24 @@
+# Task List: NQIS (Philosophical Daily Draft Generator)
+
+- [x] **Phase 1: Minimum Loop (MVP)** <!-- id: 0 -->
+    - [x] **Project Initialization** <!-- id: 1 -->
+        - [x] Create Python project structure (`src/nqis`) <!-- id: 2 -->
+        - [x] Define dependencies (`pyproject.toml`: langchain, openai, beautifulsoup4, etc.) <!-- id: 3 -->
+        - [x] Set up environment variables (.env template) <!-- id: 4 -->
+    - [x] **Core Logic Implementation** <!-- id: 5 -->
+        - [x] Implement `ingest` module (URL fetching & text extraction) <!-- id: 6 -->
+        - [x] Implement `scoring` module (Problem-Fertility Score prompt) <!-- id: 7 -->
+        - [x] Implement `generator` module (Draft generation prompt) <!-- id: 8 -->
+        - [x] Implement `safety` module (Safety checks) <!-- id: 9 -->
+    - [x] **CLI Interface** <!-- id: 10 -->
+        - [x] Create CLI command `nqis draft <URL>` <!-- id: 11 -->
+        - [x] Output verification (Markdown file creation) <!-- id: 12 -->
+    - [x] **Verification** <!-- id: 13 -->
+        - [x] Test with sample URLs (Political, Tech, Bioethics) <!-- id: 14 -->
+        - [x] Verify Scoring Threshold logic <!-- id: 15 -->
+- [/] **Phase 2: Automation** <!-- id: 16 -->
+    - [/] **RSS/API Ingestion** <!-- id: 17 -->
+    - [/] **Vector Clustering (Deduplication)** <!-- id: 18 -->
+    - [ ] Scheduler <!-- id: 19 -->
+- [ ] **Phase 3: Personalization** <!-- id: 20 -->
+    - [ ] RAG Implementation <!-- id: 21 -->

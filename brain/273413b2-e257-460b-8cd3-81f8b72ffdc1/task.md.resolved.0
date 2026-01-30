@@ -1,0 +1,35 @@
+# NQIS MVP Task List
+
+- [ ] T1: Project Initialization & Config Design
+    - [ ] Initialize repository structure (if needed) and cleanup
+    - [ ] Create/Update `config/settings.yaml` (Sources, Categories, Weights)
+    - [ ] Define data models (Article, Draft, Feedback)
+- [ ] T2: Collector & Normalizer
+    - [ ] Implement RSS/Web scraping collector
+    - [ ] Implement Normalizer (Title, Body, Date, Source, URL)
+    - [ ] Verify data persistence (SQLite)
+- [ ] T3: Deduplicator
+    - [ ] Implement Similarity Check (Vector/Text-based)
+    - [ ] Generate `candidates.json`
+- [ ] T4: Classifier & Scorer
+    - [ ] Implement Category Classifier
+    - [ ] Implement Scorer (Problem-Fertility Score 0-100)
+    - [ ] Add scoring reasons
+- [ ] T5: Draft Generator
+    - [ ] Implement LLM Prompt for "Daily Draft Pack"
+    - [ ] Ensure strict template adherence
+- [ ] T6: Quality Gate
+    - [ ] Implement logic to filter prohibited content (gossip, hate speech, etc.)
+    - [ ] Add check for "Must-have" fields in draft
+- [ ] T7: Exporter
+    - [ ] Implement Markdown export
+    - [ ] Implement JSON metadata export
+    - [ ] Implement Logging
+- [ ] T8: Feedback Store
+    - [ ] Implement Feedback mechanism (Approve/Reject + Reasons)
+    - [ ] Update scoring weights based on feedback
+- [ ] T9: Execution & Automation
+    - [ ] Create manual CLI command
+    - [ ] Setup Daily Cron/Schedule
+- [ ] T10: Dashboard (MVP)
+    - [ ] Simple CLI Dashboard or Basic Web UI

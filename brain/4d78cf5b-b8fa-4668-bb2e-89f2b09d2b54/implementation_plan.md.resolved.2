@@ -1,0 +1,55 @@
+# Nuance Map: 技術仕様書 & データベース設計書 (Rev 3)
+
+## 1. プロジェクト・ミッション (再々定義)
+
+**「日本人学習者のための」直感的類義語比較ツール。**
+ユーザーが知りたい単語を検索した瞬間に、その単語と周辺の類義語を提示し、それぞれの違いを「日本語の解説」と「視覚的な比較」で即座に理解させる。
+
+## 2. UI/UX デザイン方針 (Major Update)
+
+*   **Look & Feel**:
+    *   **Light Theme**: 白を基調としたクリーンでアカデミックなデザイン。文字の可読性を最優先。
+    *   **Japanese UI**: メニュー、ラベル、解説文は全て日本語。「Get」などの学習対象単語のみ英語。
+*   **Core Flow**:
+    *   **Search First**: 画面中央に大きな検索バーを配置。
+    *   **Instant Comparison**: 検索実行後、すぐに比較リストを表示。「スライダー」は廃止。
+
+## 3. 機能要件
+
+1.  **Search Bar (検索機能)**
+    *   ユーザーが単語（例: get）を入力できる。
+    *   入力された単語が属する「類義語グループ」を呼び出す。
+
+2.  **Synonym Comparison Cards (比較カード)**
+    *   検索した単語を最上位/中心に表示。
+    *   関連する類義語をリスト表示。
+    *   各カードには以下を表示:
+        *   **単語 (English)**
+        *   **コア・イメージ (Japanese)**: 一言でいうと何か。
+        *   **解説 (Japanese)**: 語源やニュアンスの詳細。
+        *   **タグ**: フォーマル度、ポジティブ/ネガティブなど。
+        *   **例文 (English)**
+
+## 4. データ構造 (Rev 3)
+
+UI変更に伴い、データ内のテキストを日本語化する。
+
+```json
+{
+  "id": "obtain_verb",
+  "word": "Obtain",
+  "kana": "オブテイン",
+  "core_meaning": "努力して入手する",
+  "explanation": "「申請して許可を得る」「調査して情報を得る」など、何らかのプロセスや努力を経て手に入れる場合に使う。Getよりも硬い表現。",
+  "tags": ["フォーマル", "書き言葉"],
+  "collocations": ["obtain permission", "obtain a visa"],
+  "example": "Further information can be obtained from the website."
+}
+```
+
+## 5. Phase 1 実装修正計画
+
+直ちに Web Prototype を以下の通り改修する。
+*   **Style**: Dark Mode → **Light/Clean Mode**.
+*   **Layout**: Slider Control → **Search Bar**.
+*   **Data**: English Descriptions → **Japanese Descriptions**.

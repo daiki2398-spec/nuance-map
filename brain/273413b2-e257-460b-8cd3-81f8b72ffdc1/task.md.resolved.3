@@ -1,0 +1,35 @@
+# NQIS MVP Task List
+
+- [x] T1: Project Initialization & Config Design
+    - [x] Initialize repository structure (if needed) and cleanup
+    - [x] Create/Update [config/settings.yaml](file:///c:/Users/daiki/.gemini/antigravity/config/settings.yaml) (Sources, Categories, Weights)
+    - [x] Define data models (Article, Draft, Feedback)
+- [x] T2: Collector & Normalizer
+    - [x] Implement RSS/Web scraping collector
+    - [x] Implement Normalizer (Title, Body, Date, Source, URL)
+    - [x] Verify data persistence (SQLite)
+- [x] T3: Deduplicator
+    - [x] Implement Similarity Check (Vector/Text-based)
+    - [x] Generate `candidates.json`
+- [x] T4: Classifier & Scorer
+    - [x] Implement Category Classifier
+    - [x] Implement Scorer (Problem-Fertility Score 0-100)
+    - [x] Add scoring reasons
+- [x] T5: Draft Generator
+    - [x] Implement LLM Prompt for "Daily Draft Pack"
+    - [x] Ensure strict template adherence
+- [x] T6: Quality Gate
+    - [x] Implement logic to filter prohibited content (gossip, hate speech, etc.)
+    - [x] Add check for "Must-have" fields in draft
+- [x] T7: Exporter
+    - [x] Implement Markdown export
+    - [x] Implement JSON metadata export
+    - [x] Implement Logging
+- [ ] T8: Feedback Store
+    - [ ] Implement Feedback mechanism (Approve/Reject + Reasons)
+    - [ ] Update scoring weights based on feedback
+- [ ] T9: Execution & Automation
+    - [ ] Create manual CLI command
+    - [ ] Setup Daily Cron/Schedule
+- [ ] T10: Dashboard (MVP)
+    - [ ] Simple CLI Dashboard or Basic Web UI

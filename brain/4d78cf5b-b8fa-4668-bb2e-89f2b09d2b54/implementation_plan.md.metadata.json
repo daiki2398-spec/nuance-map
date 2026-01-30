@@ -1,0 +1,6 @@
+{
+  "artifactType": "ARTIFACT_TYPE_IMPLEMENTATION_PLAN",
+  "summary": "Added detailed steps for Stripe integration: Checkout Link and Webhook Handler.",
+  "updatedAt": "2026-01-30T03:05:03.621661400Z",
+  "version": "6"
+}

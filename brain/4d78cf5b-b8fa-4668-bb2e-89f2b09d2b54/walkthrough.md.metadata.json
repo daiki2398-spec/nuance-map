@@ -1,0 +1,6 @@
+{
+  "artifactType": "ARTIFACT_TYPE_WALKTHROUGH",
+  "summary": "Walkthrough for Supabase Auth & Quota integration. Verified via script. Mentions manual SQL execution required.",
+  "updatedAt": "2026-01-30T03:02:20.509996900Z",
+  "version": "4"
+}

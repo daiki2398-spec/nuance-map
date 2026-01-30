@@ -1,0 +1,5 @@
+{
+  "artifactType":  "ARTIFACT_TYPE_OTHER",
+  "summary":  "Final consolidated VBA code for the Student Progress Management System. Includes functions for weekly updates with history logs and student list synchronization (add/delete). Adapted for Japanese sheet names.",
+  "updatedAt":  "2026-01-16T12:52:28.057372400Z"
+}

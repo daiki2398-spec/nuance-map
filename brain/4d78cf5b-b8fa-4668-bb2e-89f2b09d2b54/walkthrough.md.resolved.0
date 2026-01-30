@@ -1,0 +1,30 @@
+# Nuance Map Phase 1: Concept Proof Walkthrough
+
+## 達成事項
+文脈特化型・英語ニュアンス可視化プラットフォーム「Nuance Map」の概念実証(PoC)プロトタイプを構築しました。
+「テキストではなく感覚で選ぶ」というコア体験を検証するため、スライダー操作に伴いリアルタイムで単語が変化するWebインターフェースを作成しました。
+
+## プロトタイプ概要
+*   **場所**: [src/nuance_map/web/index.html](file:///c:/Users/daiki/.gemini/antigravity/src/nuance_map/web/index.html)
+*   **技術**: HTML5, CSS3 (Glassmorphism), Vanilla JavaScript
+*   **データ**: [src/nuance_map/data/synonyms.json](file:///c:/Users/daiki/.gemini/antigravity/src/nuance_map/data/synonyms.json) (Get/Take/Acquire等の「Obtain」類義語グループ)
+
+## 動作確認方法
+1.  ローカルのブラウザで以下のファイルを開いてください。
+    *   [c:\Users\daiki\.gemini\antigravity\src\nuance_map\web\index.html](file:///c:/Users/daiki/.gemini/antigravity/src/nuance_map/web/index.html)
+2.  **3つのスライダー**を動かしてみてください。
+    *   **Formality** (Casual ↔ Academic)
+    *   **Softness** (Aggressive ↔ Gentle)
+    *   **Temperature** (Analytical ↔ Emotional)
+3.  スライダーの値に応じて、中央のカードに表示される単語がリアルタイムに切り替わることを確認してください。
+    *   例: "Formal=9, Soft=2" → **Procure**
+    *   例: "Formal=2, Temp=5" → **Get**
+    *   例: "Soft=1, Temp=8" → **Snatch**
+
+## 技術検証ポイント
+*   **ユークリッド距離アルゴリズム**: ユーザー入力ベクトルと各単語のメタデータベクトルの距離計算により、人間が感じる「ニュアンスの近さ」を定量化できることを確認（[src/nuance_map/test_logic.py](file:///c:/Users/daiki/.gemini/antigravity/src/nuance_map/test_logic.py)にて検証済み）。
+*   **UXデザイン**: 暗色背景にネオンカラーのアクセント、Glassmorphismを採用し、没入感のある「Premium Feel」を実現。
+
+## 次のステップ
+*   ユーザーレビューを受け、スライダーの感度やパラメータ設定をチューニング。
+*   Phase 2に向けたベクトルデータベース(Pinecone)とRAGの統合。

@@ -1,0 +1,51 @@
+# Implementation Plan - NQIS Phase 1 (MVP)
+
+## Goal Description
+Build a "Minimum Loop" CLI tool that accepts a news URL, processes it through GPT-4o to score its "philosophical fertility", and if valid, generates a "Philosophical Daily Draft" in Markdown format.
+
+## User Review Required
+> [!IMPORTANT]
+> **API Keys**: The system requires an OpenAI API Key (or equivalent for Claude) to function. Please ensure `OPENAI_API_KEY` is set in the environment.
+
+## Proposed Changes
+
+### Configuration & Dependencies
+#### [MODIFY] [pyproject.toml](file:///c:/Users/daiki/.gemini/antigravity/pyproject.toml)
+- Add dependencies: `openai`, `langchain`, `langchain-openai`, `beautifulsoup4`, `requests`, `typer`, `python-dotenv`.
+- Update project metadata to NQIS.
+
+### Source Code (`src/nqis`)
+#### [NEW] [main.py](file:///c:/Users/daiki/.gemini/antigravity/src/nqis/main.py)
+- Entry point for the CLI.
+- Commands: `draft <URL>`, `test-score <URL>` (for debugging scoring).
+
+#### [NEW] [ingest.py](file:///c:/Users/daiki/.gemini/antigravity/src/nqis/ingest.py)
+- Function `fetch_article(url: str) -> str`:
+    - Uses `requests` and `BeautifulSoup` to extract main text from the URL.
+    - Basic error handling for invalid URLs or 403s.
+
+#### [NEW] [scoring.py](file:///c:/Users/daiki/.gemini/antigravity/src/nqis/scoring.py)
+- Function `evaluate_fertility(text: str) -> dict`:
+    - Prompts LLM to score (0-100) based on Conflict, Structure, Uncertainty, Relevance, Reliability.
+    - Returns score breakdown and pass/fail decision (Threshold: 80).
+
+#### [NEW] [generator.py](file:///c:/Users/daiki/.gemini/antigravity/src/nqis/generator.py)
+- Function `generate_draft(text: str, metadata: dict) -> str`:
+    - Chain of thought: Distill Facts -> Find Aporia -> Draft Content.
+    - Outputs the strictly formatted Markdown.
+
+#### [NEW] [safety.py](file:///c:/Users/daiki/.gemini/antigravity/src/nqis/safety.py)
+- Function `check_safety(draft: str, original_text: str) -> dict`:
+    - Checks for Hallucination, Bias, and Tone.
+    - Returns warnings or blocks output.
+
+## Verification Plan
+
+### Automated Tests
+- Unit tests for scoring and generation logic (using mocked LLM responses).
+- Integration test with a known public URL (e.g., a sample reliable news article) to verify the pipeline runs end-to-end.
+
+### Manual Verification
+- Run `nqis draft <URL>` with 3 distinct news articles (Politics, Tech, Sports).
+- Verify "Sports" (or simple news) gets rejected (< 80 score).
+- Verify "Politics/Tech" gets accepted and generates valid Markdown.

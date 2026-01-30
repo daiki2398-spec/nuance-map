@@ -1,0 +1,33 @@
+# Implementation Plan - Refined Setup
+
+## Goal Description
+Re-implement strict project setup based on user's refined request using `setuptools` and a specific `typer` subcommand structure (`report [validate|dry-run|generate]`).
+
+## Files to be Created
+1.  **[MODIFY] [pyproject.toml](file:///c:/Users/daiki/.gemini/antigravity/pyproject.toml)**: Setuptools-based configuration.
+2.  **[MODIFY] [src/weekly_reporter/main.py](file:///c:/Users/daiki/.gemini/antigravity/src/weekly_reporter/main.py)**: Typer CLI with [report](file:///c:/Users/daiki/.gemini/antigravity/src/weekly_reporter/generator.py#8-51) command group.
+3.  **[NEW] [config_examples/sample.yml](file:///c:/Users/daiki/.gemini/antigravity/config_examples/sample.yml)**: Valid sample config.
+4.  **[NEW] [sample_data/normal.csv](file:///c:/Users/daiki/.gemini/antigravity/sample_data/normal.csv)**: Normal input case.
+5.  **[NEW] [sample_data/error.csv](file:///c:/Users/daiki/.gemini/antigravity/sample_data/error.csv)**: Abnormal input case.
+6.  **[MODIFY] [README.md](file:///c:/Users/daiki/.gemini/antigravity/README.md)**: Windows setup instructions (venv + pip).
+7.  **[MODIFY] [tests/test_basic.py](file:///c:/Users/daiki/.gemini/antigravity/tests/test_basic.py)**: Skeleton tests.
+
+## Execution Command Examples
+- **Setup**:
+  ```powershell
+  python -m venv .venv
+  .venv\Scripts\activate
+  pip install -e .
+  ```
+- **Validation**:
+  ```powershell
+  python -m weekly_reporter.main report validate --input sample_data/normal.csv
+  ```
+- **Dry Run**:
+  ```powershell
+  python -m weekly_reporter.main report dry-run --input sample_data/normal.csv
+  ```
+- **Generation**:
+  ```powershell
+  python -m weekly_reporter.main report generate --input sample_data/normal.csv
+  ```

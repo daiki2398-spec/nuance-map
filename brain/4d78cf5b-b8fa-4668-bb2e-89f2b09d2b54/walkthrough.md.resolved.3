@@ -1,0 +1,19 @@
+# Nuance Map Phase 1: Concept Proof (Rev 3.5 - Premium Light)
+
+## アップデート内容
+*   **UI Refresh**: "Premium Light" テーマを採用。グラデーション背景、光の反射（Glassmorphism）、鮮やかなアクセントカラーを導入し、殺風景さを払拭しました。
+*   **Data Expansion**: "Say / Tell / Speak / Talk" の類義語グループを追加。
+*   **Empty State Improve**: 検索前に「現在利用可能な単語」をタグとして表示し、クリック一発で検索できるようにしました。
+
+## 動作確認手順
+1.  ローカルサーバーが起動している場合、ブラウザをリロードしてください。
+    *   起動していない場合: `python -m http.server 8000`
+    *   URL: [http://localhost:8000/src/nuance_map/web/index.html](http://localhost:8000/src/nuance_map/web/index.html)
+2.  **UI体験**
+    *   殺風景な白背景ではなく、淡いブルーのメッシュグラデーションと、浮かび上がるようなカードデザインを確認してください。
+3.  **検索体験**
+    *   検索バー下のタグ（get, tell, acquire...）をクリックするか、**"say"** と入力してください。
+    *   新しい緑色のテーマカラーで「Say」のカードと、類義語（Tell, Speak, Talk）が表示されることを確認してください。
+
+## 今後の拡張性
+現在はデモデータのみですが、このUIコンポーネントはそのまま数百・数千の単語データにスケールさせることが可能です。

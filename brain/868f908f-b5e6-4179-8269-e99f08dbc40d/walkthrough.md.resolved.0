@@ -1,0 +1,21 @@
+# NQIS V2 仕様策定 ウォークスルー
+
+## 概要
+ユーザーから提供されたドラフトを基に、News-to-Question Intelligence System (NQIS) のVersion 2仕様書を策定しました。
+このシステムは、単なるニュース要約ではなく、「明日の判断」に資する哲学的問い（Aporia）を抽出することを目的としています。
+
+## 成果物
+*   **[docs/NQIS_SPEC_V2.md](file:///c:/Users/daiki/.gemini/antigravity/docs/NQIS_SPEC_V2.md)**
+    *   **ドメイン設計**: 「政治・経済・テクノロジー」など公共性の高い領域に限定し、ゴシップや娯楽を明確に排除。
+    *   **Problem-Fertility Score**: 「価値の衝突」「制度的含意」など5つの軸でニュースの「問いになりやすさ」を採点するロジックを定義。
+    *   **Daily Draft Pack**: `note`への投稿を前提としたMarkdown出力テンプレート（事実要約、問い、前提、対立軸、示唆）。
+    *   **運用フロー**: システム生成 → ユーザー承認/却下 → 学習 → 投稿 のサイクルを確立。
+
+## 検証
+*   ユーザーによる仕様書のレビューと承認が完了しました。
+*   既存のMVP機能（Phase 1）をベースに、この新仕様へ移行するための指針が整いました。
+
+## 次のステップ
+*   [src/nqis/scoring.py](file:///c:/Users/daiki/.gemini/antigravity/src/nqis/scoring.py) の更新（新スコアリングロジックの実装）
+*   [src/nqis/generator.py](file:///c:/Users/daiki/.gemini/antigravity/src/nqis/generator.py) の更新（Daily Draft Packプロンプトの実装）
+*   [src/nqis/feed_manager.py](file:///c:/Users/daiki/.gemini/antigravity/src/nqis/feed_manager.py) の更新（ソースリストの整備）

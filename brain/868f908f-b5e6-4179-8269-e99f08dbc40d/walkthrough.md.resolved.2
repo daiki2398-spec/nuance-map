@@ -1,0 +1,30 @@
+# NQIS V2 設定完了＆検証待ち
+
+## 実施内容
+### 1. データソースの設定更新 ([config/settings.yaml](file:///c:/Users/daiki/.gemini/antigravity/config/settings.yaml))
+*   ユーザーの要望（公共性・価値対立）に合致する以下のRSSフィードを設定しました。
+    *   **NHK News** (政治・社会)
+    *   **Wired Japan** (テクノロジー・文化)
+    *   **BBC World** (グローバル視点)
+    *   **Reuters Tech** (技術・ビジネス)
+*   `python -m nqis.main collect` を実行し、実際のニュース記事（WiredやNHK）がデータベースに収集されることを確認しました。
+
+### 2. 生成プロセスの検証結果
+*   `python -m nqis.main process --force` を実行しましたが、**生成に失敗しました**。
+*   **原因**: `GOOGLE_API_KEY` が設定されていません。LLM（Gemini）を利用できないため、スコアリングとドラフト生成がエラーになります。
+*   **対策**: `.env` ファイルを作成しました。ここにAPIキーを設定する必要があります。
+
+## ユーザーへのお願い
+プロジェクトルートにある `.env` ファイルを開き、`GOOGLE_API_KEY` に正しい値を入力してください。
+
+```bash
+# .env
+GOOGLE_API_KEY=your_actual_api_key_here
+```
+
+キー設定後、以下のコマンドでシステムが動作することを確認できます：
+```bash
+python -m nqis.main process --force
+```
+
+これにより、収集済みのニュースから「Daily Draft Pack」が生成され、`output/YYYY-MM-DD/` フォルダに出力されます。

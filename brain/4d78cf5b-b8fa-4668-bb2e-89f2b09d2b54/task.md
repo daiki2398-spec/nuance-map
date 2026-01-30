@@ -1,0 +1,42 @@
+# Nuance Map Project Tasks
+
+- [ ] **Phase 1: Concept Proof Prototype**
+    - [x] Create Technical Specification & Database Schema <!-- id: 0 -->
+    - [x] Setup Project Structure (FlutterFlow / Backend) <!-- id: 1 -->
+    - [/] Generate Synonym Comparison Data (100 sets) using LLM <!-- id: 2 -->
+    - [x] Create Technical Specification & Database Schema (Rev 2) <!-- id: 0 -->
+    - [x] Setup Project Structure (FlutterFlow / Backend) <!-- id: 1 -->
+    - [x] Generate Synonym Comparison Data (100 sets) using LLM <!-- id: 2 -->
+    - [x] Pivot: Japanese Localization & Data Enrichment (Rev 3) <!-- id: 7 -->
+    - [x] Implement Web Prototype (Premium UI + Expanded Data) <!-- id: 5 -->
+    - [x] Verify Core Experience (Search & Compare) <!-- id: 6 -->
+
+- [ ] **Phase 2: Real Backend & Infinite Data**
+    - [x] **Infrastructure Setup**
+        - [x] Configure Environment Variables (Pinecone, OpenAI/Gemini) <!-- id: 8 -->
+        - [x] Create Pinecone Index scripts (`manage_index.py`) <!-- id: 9 -->
+    - [x] **Backend API (FastAPI)**
+        - [x] Scaffolding FastAPI Project (`src/backend`) <!-- id: 10 -->
+        - [x] Implement Search Endpoint (`/search`) <!-- id: 11 -->
+    - [x] **RAG Logic & Data Pipeline**
+        - [x] Implement Embedding Generator (`encoder.py`) <!-- id: 12 -->
+        - [x] Implement "Any Word" RAG Retrieval Logic (`backend/main.py`) <!-- id: 13 -->
+        - [x] Build "Search-to-Synthesis" prompts for LLM (`backend/generator.py`) <!-- id: 14 -->
+    - [x] **Frontend Integration**
+        - [x] Connect Web Prototype to Real Backend <!-- id: 15 -->
+
+- [ ] **Phase 3: Commercialization & Production**
+    - [ ] **Infrastructure Upgrade (Vite & Supabase)**
+        - [x] Migrate Frontend to Vite <!-- id: 16 -->
+        - [x] Setup Supabase Client & Login UI <!-- id: 17 -->
+    - [ ] **Reliability & Monetization**
+        - [x] Implement Backend Authentication Middleware <!-- id: 18 -->
+        - [x] Implement Daily Quota Limit (Redis/Postgres) <!-- id: 19 -->
+        - [ ] **Stripe Integration**
+            - [x] Add "Upgrade to Pro" UI in Frontend <!-- id: 23 -->
+            - [x] Implement Stripe Webhook Endpoint <!-- id: 20 -->
+            - [x] Test Webhook with Stripe CLI <!-- id: 24 -->
+    - [/] **Production Deployment**
+        - [ ] Deploy Backend (Render) <!-- id: 21 -->
+        - [ ] Deploy Frontend (Vercel) <!-- id: 22 -->
+        - [x] Install Git (if missing) <!-- id: 26 -->

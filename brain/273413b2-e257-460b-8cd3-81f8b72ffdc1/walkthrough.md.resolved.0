@@ -1,0 +1,62 @@
+# NQIS MVP Walkthrough
+
+## Overview
+The **News-to-Question Intelligence System (NQIS)** MVP has been successfully implemented. This system collects daily news, analyzes it for philosophical "problem-fertility", and generates a structured "Daily Draft Pack" using strict guidelines.
+
+## Components Implemented
+1.  **Collector**: Fetches RSS feeds (Reuters, BBC) and saves to SQLite ([data/nqis.db](file:///c:/Users/daiki/.gemini/antigravity/data/nqis.db)).
+2.  **Deduplicator**: Uses Google Gemini Embeddings to detect and remove duplicate topics.
+3.  **Scorer**: Evaluates articles on 5 axes (Conflict, Systemic Implication, etc.) + Pollution Penalty.
+4.  **Draft Generator**: Generates the "Daily Draft Pack" (Markdwon, Sections A-I) using `gemini-1.5-flash`.
+5.  **Quality Gate**: Filters out prohibited topics (Gossip, Fake Quotes) and validates template structure.
+6.  **Exporter**: Saves drafts to `output/YYYY-MM-DD/draft.md` and metadata to `meta.json`.
+7.  **Feedback Store**: Records user approvals/rejections and tags via CLI.
+8.  **Main Interface**: [src/nqis/main.py](file:///c:/Users/daiki/.gemini/antigravity/src/nqis/main.py) orchestrates the entire pipeline.
+
+## Setup Requirements
+> [!IMPORTANT]
+> You must set your **GOOGLE_API_KEY** in your environment (or `.env` file) for the AI features to work.
+
+1.  **Install Dependencies**:
+    ```bash
+    pip install -r requirements.txt
+    ```
+2.  **Set API Key**:
+    ```bash
+    export GOOGLE_API_KEY="your-key-here"
+    # or use .env file
+    ```
+
+## Usage
+
+### 1. Manual Collection
+Collect news without processing (Good for testing DB):
+```bash
+python src/nqis/main.py collect
+```
+
+### 2. Full Daily Automation
+Runs the entire pipeline (Collect -> Dedupe -> Score -> Generate -> Export):
+```bash
+python src/nqis/main.py daily
+```
+
+### 3. Review & Feedback (Dashboard)
+View system stats and pending items:
+```bash
+python src/nqis/main.py dashboard
+```
+Record feedback for a draft:
+```bash
+python src/nqis/main.py feedback --draft-id 1 --status approved --tags "insightful,good_conflict"
+```
+
+## Output Verification
+Check the `output/` directory (organized by date) for results:
+- `output/YYYY-MM-DD/draft.md`: The Daily Draft.
+- `output/YYYY-MM-DD/meta.json`: detailed scoring logic and metadata.
+- `output/YYYY-MM-DD/candidates.json`: List of top candidates considered.
+
+## Future Enchancements
+- Web UI Dashboard (FastAPI/Streamlit).
+- Advanced Weight Adjustment based on Feedback tags.

@@ -1,0 +1,37 @@
+# Implementation Plan - Phase 1: Meme Support & Safety
+
+# Goal Description
+Extend the PumpPulse MVP to support Meme coins (which trade on DEXs) and implement critical safety features to detect scams (Honeypots, Rug Pulls). We will integrate GeckoTerminal API for market data and GoPlus API for security checks.
+
+## User Review Required
+> [!IMPORTANT]
+> - **External APIs**: Relying on **GeckoTerminal** (public/free tier) and **GoPlus Security API**.
+> - **Risk Logic**: If a token is flagged as a Honeypot, its PumpScore will be forced to 0.
+
+## Proposed Changes
+
+### Backend
+#### [NEW] [backend/app/notification.py](file:///C:/Users/daiki/.gemini/antigravity/playground/tachyon-ride/backend/app/notification.py)
+- `NotificationService`: Abstract handler for sending alerts.
+- Support for "Console" (logging) and "FCM" (skeleton).
+- Trigger logic: If `PumpScore > threshold`, send notification.
+
+#### [MODIFY] [backend/app/models.py](file:///C:/Users/daiki/.gemini/antigravity/playground/tachyon-ride/backend/app/models.py)
+- Add `UserSettings` table: `user_id`, `fcm_token`, `risk_tolerance` (low/medium/high), `notification_enabled`.
+
+#### [MODIFY] [backend/app/main.py](file:///C:/Users/daiki/.gemini/antigravity/playground/tachyon-ride/backend/app/main.py)
+- Add endpoints: `/settings` (GET/POST).
+- Update `/analyze` to check user settings before "triggering" a notification (simulated).
+
+### Frontend
+#### [MODIFY] [frontend/app/page.tsx](file:///C:/Users/daiki/.gemini/antigravity/playground/tachyon-ride/frontend/app/page.tsx)
+- Add a simple "Settings" dialog or section.
+- Toggle for "Enable Notifications" (mock).
+
+## Verification Plan
+### Automated Tests
+- Mock API responses for GeckoTerminal and GoPlus to verify logic without hitting rate limits.
+
+### Manual Verification
+- Test with a known "good" token (e.g., USDC on ETH) -> Secure.
+- Test with a known "bad" token or mock response -> PumpScore 0 + Warning.

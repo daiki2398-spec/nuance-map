@@ -1,0 +1,26 @@
+# NQIS V2 実装完了 ウォークスルー
+
+## 概要
+本日策定した `NQIS V2 Specification` に基づき、NQISのコアロジックとなるコード改修を行いました。
+これにより、システムはユーザーが求める「哲学的問い」と「Daily Draft Pack」形式の出力を生成できるようになりました。
+
+## 実装内容
+### 1. Daily Draft Pack の生成 ([src/nqis/generator.py](file:///c:/Users/daiki/.gemini/antigravity/src/nqis/generator.py))
+*   出力テンプレートをV2仕様（セクションA〜F）に完全準拠させました。
+*   従来バラバラだった「問い」「価値対立」「ステークホルダー」を、仕様書通りの順序と構造（論点の骨格など）に整理しました。
+*   [main.py](file:///c:/Users/daiki/.gemini/antigravity/src/nqis/main.py) から `URL` などのメタデータを引き渡し、プロンプト内で「出典メモ」として正確に利用できるようにしました。
+
+### 2. Problem-Fertility Scoring ([src/nqis/scoring.py](file:///c:/Users/daiki/.gemini/antigravity/src/nqis/scoring.py))
+*   採点基準のプロンプト定義をV2仕様の文言（「自由 vs 安全」「制度的含意」など）に統一しました。
+*   5つの評価軸が、ユーザーの意図した定義通りにLLMに伝わるようにしました。
+
+### 3. メタデータの連結 ([src/nqis/main.py](file:///c:/Users/daiki/.gemini/antigravity/src/nqis/main.py))
+*   生成プロセスにおいて、記事のURLやソース名を [generate_draft](file:///c:/Users/daiki/.gemini/antigravity/src/nqis/generator.py#4-74) 関数へ正しく渡す処理を追加しました。
+
+## 検証結果
+*   **プロンプト構築テスト**: テストスクリプト ([tests/test_v2_full_flow.py](file:///c:/Users/daiki/.gemini/antigravity/tests/test_v2_full_flow.py)) を作成し、生成されるプロンプトの中にV2仕様で求められる全セクション（A〜F）とメタデータが含まれていることを確認しました。(Passed)
+
+## 次のステップ
+*   今回の変更はMVP（CLIツール）に即座に反映されています。
+*   `python -m nqis.main process` を実行することで、新しいロジックでのドラフト生成を試すことができます。
+*   次のフェーズとしては、実際に自動収集を開始（Automation）するか、生成されたドラフトの品質を見ながらプロンプトの微調整を行うことを推奨します。

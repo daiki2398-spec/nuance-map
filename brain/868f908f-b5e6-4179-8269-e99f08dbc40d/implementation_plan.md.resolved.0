@@ -1,0 +1,37 @@
+# Refine NQIS Specification (v2)
+
+## Goal
+Update the system specification to reflect the detailed "News-to-Question -> Tomorrow's Judgment" workflow. The goal is to produce a high-fidelity "Daily Draft Pack" that focuses on philosophical inquiry rather than just news reporting.
+
+## User Review Required
+- **Scoring Logic**: Confirm the weights for "Problem-Fertility".
+- **Output Format**: Confirm the exact markdown structure for the daily report.
+- **Automation**: Confirm the scope of automation (e.g., is the "Review" step manual via email/chat or a specific UI?).
+
+## Proposed Changes
+
+### Documentation
+#### [NEW] [docs/NQIS_SPEC_V2.md](file:///c:/Users/daiki/.gemini/antigravity/docs/NQIS_SPEC_V2.md)
+Create a comprehensive specification document that includes:
+1.  **System Objective**: Deep philosophical analysis of daily news.
+2.  **Domain Definition**: Explicit inclusion/exclusion lists (Politics, Economy, etc. vs Gossip).
+3.  **Pipeline Architecture**:
+    *   Ingest (RSS/Headlines)
+    *   Filter (Safety/Quality)
+    *   Scoring (Problem-Fertility)
+    *   Generation (Draft Pack)
+4.  **Data Models**:
+    *   `NewsItem`: Source, Content, Metadata.
+    *   `ScoredNews`: NewsItem + Scores (Conflict, Structure, etc.).
+    *   `DraftPack`: Structured Output (Facts, Question, Assumptions, etc.).
+5.  **Output Template**: The exact Markdown template for the daily delivery.
+
+### Code (Next Steps - For Context Only)
+*   Update [src/nqis/scoring.py](file:///c:/Users/daiki/.gemini/antigravity/src/nqis/scoring.py) to implement the new scoring criteria.
+*   Update [src/nqis/generator.py](file:///c:/Users/daiki/.gemini/antigravity/src/nqis/generator.py) to use the new prompt structure for "Daily Draft Pack".
+*   Update [src/nqis/feed_manager.py](file:///c:/Users/daiki/.gemini/antigravity/src/nqis/feed_manager.py) to refine source lists.
+
+## Verification Plan
+### Manual Verification
+1.  Review the generated `NQIS_SPEC_V2.md` against the user's draft requirements.
+2.  Ensure no "Core Logic" from the original MVP is broken, but rather enhanced.

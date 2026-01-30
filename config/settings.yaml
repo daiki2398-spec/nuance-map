@@ -1,0 +1,56 @@
+project_name: "NQIS - News-to-Question Intelligence System"
+
+sources:
+  - name: "NHK News"
+    url: "https://www3.nhk.or.jp/rss/news/cat0.xml"
+    category: "Politics & Society"
+    enabled: true
+  - name: "Wired Japan"
+    url: "http://wired.jp/rssfeeder/"
+    category: "Technology & Culture"
+    enabled: true
+  - name: "BBC World"
+    url: "http://feeds.bbci.co.uk/news/world/rss.xml"
+    category: "Global Context"
+    enabled: true
+  - name: "Reuters Tech"
+    url: "https://www.reutersagency.com/feed/?best-topics=tech&post_type=best"
+    category: "Technology"
+    enabled: true
+  # Note: Add specific Economy/Labor feeds if available (e.g. Nikkei doesn't provide full RSS freely).
+
+categories:
+  - name: "Politics & Policy"
+    description: "Government, Law, International Relations"
+  - name: "Economy & Inequality"
+    description: "Market, Tax, Wealth Gap, Labor"
+  - name: "Labor"
+    description: "Workforce, Unions, Employment"
+  - name: "Education"
+    description: "Schools, Universities, Learning"
+  - name: "Technology"
+    description: "AI, Surveillance, Platforms, Speech"
+  - name: "Justice & Security"
+    description: "Judiciary, Regulation, Privacy, Crime"
+  - name: "Medical & Bioethics"
+    description: "Healthcare, Life Sciences, Ethics"
+
+scoring:
+  max_score: 100
+  weights:
+    value_conflict: 25
+    institutional_implication: 25
+    power_asymmetry: 20
+    uncertainty: 15
+    daily_connection: 15
+  penalties:
+    discourse_pollution_risk: 50 # Deducted if high risk
+    gossip: 100 # Immediate disqualification
+
+safety:
+  prohibited_topics:
+    - "Celebrity Gossip"
+    - "Private Scandals"
+    - "Unverified Rumors"
+    - "Hate Speech"
+    - "Political Propaganda"

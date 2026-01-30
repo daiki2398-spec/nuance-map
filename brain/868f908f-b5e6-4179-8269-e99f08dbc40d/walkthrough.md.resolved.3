@@ -1,0 +1,29 @@
+# NQIS V2 実装・検証完了報告
+
+## 概要
+NQIS V2仕様に基づく実装、設定、および動作検証が完了しました。
+システムは指定されたソース（NHK, Wired Japan, etc.）からニュースを収集し、LLMを用いて哲学的問いを含む「Daily Draft Pack」を生成可能です。
+
+## 検証結果
+*   **生成成功**: `gemini-flash-latest` モデルを使用し、エラーなくドラフトが生成されることを確認しました。
+*   **品質確認**: 生成された [draft.md](file:///c:/Users/daiki/.gemini/antigravity/output/2026-01-24/draft.md) は、V2仕様で定義されたセクション（A〜F）と内容（問い、価値対立、ステークホルダー分析）を網羅しています。
+    *   成果物例: [output/2026-01-24/draft.md](file:///c:/Users/daiki/.gemini/antigravity/output/2026-01-24/draft.md)
+*   **API制限への対応**: 検証中のRate Limitエラーを回避するため、現在は一度に処理する記事数を制限しています（DB取得数: 5件, 処理数: 1件）。
+
+## 設定変更点
+*   **.env**: Google API Keyを設定済み。
+*   **src/nqis/llm.py**: モデルを `gemini-flash-latest` に変更（現在のAPIキーで安定動作するため）。
+*   **config/settings.yaml**: ニュースソースを推奨リスト（NHK, Wired, BBC, Reuters Tech）に更新済み。
+
+## 実行方法
+以下のコマンドで、手動での収集と生成を実行できます。
+
+```bash
+# ニュース収集
+python -m nqis.main collect
+
+# ドラフト生成（強制実行モード）
+python -m nqis.main process --force
+```
+
+生成されたファイルは `output/YYYY-MM-DD/` 配下に保存されます。

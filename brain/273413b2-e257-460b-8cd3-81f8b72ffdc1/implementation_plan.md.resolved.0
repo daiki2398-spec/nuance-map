@@ -1,0 +1,59 @@
+# NQIS MVP Implementation Plan
+
+## Goal Description
+Build a "News-to-Question Intelligence System" (NQIS) MVP that collects news, analyzes it for philosophical framing (not simply summarizing), and generates a "Daily Draft Pack" in a strict Markdown format. The system must filter out prohibited content and allow for user feedback.
+
+## User Review Required
+- **Config**: Review the source list and category definitions in `config/config.yaml`.
+- **Template**: Confirm the "Daily Draft Pack" prompt structure.
+- **Scoring**: Confirm the weighting of "Problem-Fertility" factors.
+
+## Proposed Changes
+
+### Configuration
+#### [MODIFY] [config.py / settings.yaml]
+- Define `SOURCES` (RSS feeds).
+- Define `CATEGORIES` (Politics, Economy, Tech, etc.).
+- Define `SCORING_CRITERIA` weights.
+
+### Core Modules
+#### [MODIFY] [src/nqis/feed_manager.py]
+- Ensure it collects from defined sources and normalizes data (Title, Body, Date, Source, URL).
+- Persist to SQLite.
+
+#### [MODIFY] [src/nqis/deduplicator.py]
+- Implement similarity check to avoid duplicate topics.
+
+#### [MODIFY] [src/nqis/scoring.py]
+- Implement the "Problem-Fertility Score" (0-100).
+- Axes: Value Conflict, Institutional Implication, Power Asymmetry, Uncertainty, Daily Connection, Discourse Pollution Risk (Penalty).
+
+#### [MODIFY] [src/nqis/generator.py]
+- Update LLM prompt to strictly follow the "Daily Draft Pack" format (A-I).
+- **CRITICAL**: Enforce "No fabrication", "No fake quotes", "No gossip".
+
+#### [MODIFY] [src/nqis/safety.py]
+- Implement Quality Gate to reject posts violating the "Most Important Rules".
+
+#### [NEW] [src/nqis/exporter.py]
+- Export to `output/YYYY-MM-DD/draft.md`, `meta.json`, `candidates.json`.
+
+#### [NEW] [src/nqis/feedback.py]
+- Store user feedback (tags) and adjust weights (future).
+
+#### [MODIFY] [src/nqis/main.py]
+- CLI commands for manual execution and dashboard logic.
+
+### Database
+#### [NEW] [src/nqis/db.py]
+- SQLite setup with `articles`, `drafts`, `feedback` tables.
+
+## Verification Plan
+### Automated Tests
+- `pytest tests/test_ingest.py`: Verify collection and normalization.
+- `pytest tests/test_scoring.py`: Verify scoring logic ranges.
+- `pytest tests/test_generator.py`: Verify output format adherence (Regex check for sections A-I).
+
+### Manual Verification
+- Run `python -m src.nqis.main run-daily` and check `output/YYYY-MM-DD/` folder.
+- Verify `draft.md` content quality.

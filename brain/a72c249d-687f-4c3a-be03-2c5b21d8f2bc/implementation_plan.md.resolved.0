@@ -1,0 +1,71 @@
+# Implementation Plan - Weekly Report Generator
+
+## Goal Description
+Create a Python CLI tool `weekly-reporter` to generate Excel weekly reports from CSV input. The tool must adhere to strict security and safety guidelines (no network, no destructive ops, no PII logging).
+
+## User Review Required
+> [!IMPORTANT]
+> This plan assumes the input data is in CSV format and the output is a specific Excel structure. These are configurable via `config.yaml`.
+
+## Proposed Changes
+
+### Project Configuration
+#### [NEW] [pyproject.toml](file:///c:/Users/daiki/.gemini/antigravity/pyproject.toml)
+- Define build system (setuptools/poetry/hatch - will use standard setuptools/pip installable structure or just `pyproject.toml` for deps).
+- Dependencies: `typer`, `pandas`, `openpyxl`, `pydantic`, `pyyaml`.
+- Dev Dependencies: `pytest`.
+
+### Source Code
+`src/weekly_reporter/`
+
+#### [NEW] [main.py](file:///c:/Users/daiki/.gemini/antigravity/src/weekly_reporter/main.py)
+- Entry point.
+- Defines `app = typer.Typer()`.
+- Implements `report validate`, `dry-run`, `generate`.
+
+#### [NEW] [models.py](file:///c:/Users/daiki/.gemini/antigravity/src/weekly_reporter/models.py)
+- Pydantic models for input row validation.
+- Fields: `customer_id` (PII), `email` (PII), `date`, `category`, `amount`.
+
+#### [NEW] [validator.py](file:///c:/Users/daiki/.gemini/antigravity/src/weekly_reporter/validator.py)
+- Logic to read CSV and validate against `models.py`.
+- Returns list of valid records or errors.
+
+#### [NEW] [generator.py](file:///c:/Users/daiki/.gemini/antigravity/src/weekly_reporter/generator.py)
+- Logic to aggregate data.
+- Logic to write Excel file using `pandas`.
+- `dry_run` mode to simulate without writing.
+
+#### [NEW] [utils.py](file:///c:/Users/daiki/.gemini/antigravity/src/weekly_reporter/utils.py)
+- Logger setup.
+- PII masking function (e.g., `***`).
+
+### Resources
+
+#### [NEW] [config.yaml](file:///c:/Users/daiki/.gemini/antigravity/config_examples/config.yaml)
+- Default configuration.
+
+#### [NEW] [sales.csv](file:///c:/Users/daiki/.gemini/antigravity/sample_data/sales.csv)
+- Sample input data.
+
+### Tests
+`tests/`
+
+#### [NEW] [test_basic.py](file:///c:/Users/daiki/.gemini/antigravity/tests/test_basic.py)
+- Unit tests for validation and logic.
+- Integration test for CLI commands.
+
+## Verification Plan
+
+### Automated Tests
+Run pytest in the root directory:
+```bash
+python -m pytest
+```
+
+### Manual Verification
+1.  **Setup**: Install dependencies.
+2.  **Validate**: Run `python src/weekly_reporter/main.py report validate --input sample_data/sales.csv`
+3.  **Dry Run**: Run `python src/weekly_reporter/main.py dry-run --input sample_data/sales.csv`
+4.  **Generate**: Run `python src/weekly_reporter/main.py generate --input sample_data/sales.csv`
+5.  **Check**: Verify `output/weekly_report_*.xlsx` is created and contains aggregated data.

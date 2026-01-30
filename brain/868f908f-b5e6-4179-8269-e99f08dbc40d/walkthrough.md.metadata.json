@@ -1,0 +1,6 @@
+{
+  "artifactType":  "ARTIFACT_TYPE_WALKTHROUGH",
+  "summary":  "NQIS V2 Web Interface 実装完了。\nFastAPIとVite ReactによるPremium UIを構築しました。\nブラウザからニュース選択・ドラフト生成が可能になりました。",
+  "updatedAt":  "2026-01-24T07:22:59.509320400Z",
+  "version":  "4"
+}

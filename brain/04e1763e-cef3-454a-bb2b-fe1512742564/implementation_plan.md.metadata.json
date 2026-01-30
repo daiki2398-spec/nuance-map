@@ -1,0 +1,5 @@
+{
+  "artifactType":  "ARTIFACT_TYPE_IMPLEMENTATION_PLAN",
+  "summary":  "Plan for Phase 0 MVP setup including Docker, FastAPI backend, TimescaleDB, Redis, and Next.js frontend scaffolding.",
+  "updatedAt":  "2026-01-11T13:03:46.147832300Z"
+}

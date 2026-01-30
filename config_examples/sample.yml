@@ -1,0 +1,13 @@
+orders:
+  path: "sample_data/orders_ok.csv"
+  enabled: true
+
+ads:
+  path: "sample_data/ads_ok.csv"
+  enabled: true
+
+customers:
+  path: "sample_data/customers_ok.csv"
+  enabled: true
+
+output_dir: "output"

@@ -1,0 +1,43 @@
+# Nuance Map Phase 3: Commercialization & Reliability Architecture
+
+To achieve "Paid Subscription" level reliability, we move from a simple script to a robust architecture.
+
+## 1. Architecture Changes
+
+### Frontend (Reliability)
+*   **Current**: Raw HTML/JS served by Python HTTP.
+*   **New**: **Vite + Vanilla JS** (Bundled, Optimized).
+*   **Auth**: **Supabase Auth** (Email/Password, Google Login).
+*   **Payment UI**: Pricing page with Stripe Checkout link.
+
+### Backend (Responsibility)
+*   **Current**: Simple Search Endpoint.
+*   **New**: **Authenticated API**.
+    *   Middleware verifies JWT token from Supabase.
+    *   Tracks "Daily Search Count" in Database (PostgreSQL).
+    *   Rejects request if count > 5 (unless "Pro").
+
+### Database (PostgreSQL - Supabase)
+Tables needed:
+1.  `profiles`:
+    *   [id](file:///c:/Users/daiki/.gemini/antigravity/installation_id) (uuid, references auth.users)
+    *   `is_pro` (boolean)
+    *   `stripe_customer_id` (text)
+2.  `search_logs`:
+    *   `user_id` (uuid)
+    *   [query](file:///c:/Users/daiki/.gemini/antigravity/src/backend/encoder.py#30-44) (text)
+    *   `created_at` (timestamp, for daily limit reset)
+
+## 2. Step-by-Step Execution
+
+1.  **Frontend Migration**: Move to Vite structure.
+2.  **Supabase Setup**: Connect to a free Supabase project.
+3.  **Auth UI**: Create beautiful Login/Signup pages using the Premium Design.
+4.  **Backend Guard**: Update FastAPI to decode Supabase TOKENS.
+5.  **Limit Logic**: If user is FREE, check `search_logs` count for today.
+
+## 3. Why This Works
+This structure ensures:
+*   **Security**: Only authenticated users access the API (preventing abuse/cost explosion).
+*   **Monetization**: We have a hard "switch" (`is_pro`) to gate features.
+*   **Data**: You own the user list and search history.

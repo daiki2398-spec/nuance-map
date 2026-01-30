@@ -1,0 +1,8 @@
+# Tasks
+
+- [ ] Update [pyproject.toml](file:///c:/Users/daiki/.gemini/antigravity/pyproject.toml) with new dependencies <!-- id: 0 -->
+    - [ ] `fastapi`
+    - [ ] `uvicorn`
+    - [ ] `streamlit`
+    - [ ] `trafilatura`
+- [ ] Verify installation (if possible) <!-- id: 1 -->

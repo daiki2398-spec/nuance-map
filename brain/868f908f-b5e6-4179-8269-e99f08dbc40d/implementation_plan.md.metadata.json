@@ -1,0 +1,6 @@
+{
+  "artifactType":  "ARTIFACT_TYPE_IMPLEMENTATION_PLAN",
+  "summary":  "Plan for NQIS Web Interface (FastAPI + Vite).\nArchitecture:\n- Backend: FastAPI for NQIS logic (Collect, List Candidates, Generate, Feedback).\n- Frontend: Vite + React + TailwindCSS for Premium UI.\n- Aesthetics: Philosophical/Minimalist, Dark Mode.",
+  "updatedAt":  "2026-01-24T06:54:52.547532200Z",
+  "version":  "1"
+}

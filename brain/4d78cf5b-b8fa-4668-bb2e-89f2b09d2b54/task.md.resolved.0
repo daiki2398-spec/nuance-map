@@ -1,0 +1,13 @@
+# Nuance Map Project Tasks
+
+- [ ] **Phase 1: Concept Proof Prototype**
+    - [ ] Create Technical Specification & Database Schema <!-- id: 0 -->
+    - [ ] Setup Project Structure (FlutterFlow / Backend) <!-- id: 1 -->
+    - [ ] Generate Synonym Comparison Data (100 sets) using LLM <!-- id: 2 -->
+    - [ ] Design & Implement Vector Database Schema (Pinecone) <!-- id: 3 -->
+    - [ ] Implement RAG Retrieval Logic <!-- id: 4 -->
+    - [ ] validte Prototype with Static Data (Slider UI) <!-- id: 5 -->
+    - [ ] Verify Core Experience (Slider/Nuance Change) <!-- id: 6 -->
+
+- [ ] **Phase 2: MVP Development (Future)**
+    - [ ] ...

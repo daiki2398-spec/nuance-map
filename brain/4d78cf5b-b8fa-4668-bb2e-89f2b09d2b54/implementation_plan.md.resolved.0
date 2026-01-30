@@ -1,0 +1,123 @@
+# Nuance Map: 技術仕様書 & データベース設計書 (ドラフト)
+
+## 1. システムアーキテクチャ概要
+
+本プロジェクトは、"感覚（クオリア）"を伝えるためのモバイル/Webアプリケーションです。
+リッチなUI/UXを実現するフロントエンドと、意味的類似性だけでなく「ニュアンス」を検索可能にするバックエンド（RAG構成）で構成されます。
+
+### 全体構成図
+
+```mermaid
+graph TD
+    User[User (Mobile/Web)] -->|Interaction (Slider/Context)| FF[FluentFlow Application]
+    FF -->|Query + Parameters| Backend[Backend API (Python/Edge)]
+    Backend -->|Embed Query| OpenAI[OpenAI Embeddings API]
+    Backend -->|Vector Search (w/ Metadata Filter)| Pinecone[Pinecone Vector DB]
+    Pinecone -- Returns Candidates --> Backend
+    Backend -- Returns JSON --> FF
+    
+    subgraph "Data Pipeline (Offline)"
+        Gen[LLM Data Generator (GPT-4o)] -->|Generate Synonyms & Nuances| JsonData[Raw JSON Data]
+        JsonData -->|Embedding| OpenAI
+        JsonData -->|Upsert| Pinecone
+    end
+```
+
+### コンポーネント詳細
+
+1.  **Frontend (FlutterFlow)**
+    *   **役割**: ユーザーインターフェース、アニメーション、状態管理。
+    *   **主要機能**:
+        *   **Nuance Spectrum Slider**: 2軸（例: Casual-Formal, Soft-Strong）のスライダーUI。
+        *   **Contextual Anchor**: タグ選択によるフィルタリングUI。
+        *   **Dynamic Card**: 選択された単語の「熱量」「硬さ」を色・形状で可視化するカードコンポーネント。
+
+2.  **Backend (Python / Cloud Functions)**
+    *   **役割**: フロントエンドからのリクエスト処理、ベクトル検索のオーケストレーション。
+    *   **Phase 1**: 静的JSONファイル、または簡易なAPIサーバーで代用可能。
+    *   **Production**: Cloud Functions (Firebase) または Python Server (FastAPI)。
+
+3.  **Database & Search (Pinecone + RAG)**
+    *   **役割**: ニュアンスデータの格納と高速検索。
+    *   **検索戦略**:
+        *   単なる類似語検索ではなく、各単語が持つ「パラメータ（数値）」と「コンテキスト（タグ）」をメタデータとして保持し、ハイブリッド検索を行う。
+
+4.  **AI Engine (Data Generation)**
+    *   **役割**: 辞書にはない「感覚的データ」の生成。
+    *   **モデル**: GPT-4o。
+
+## 2. データベース設計 (Schema Design)
+
+### 2.1 Pinecone Vector Database Schema
+
+各レコードは「単語（またはフレーズ）」単位で格納します。
+
+*   **Index Name**: `nuance-map-v1`
+*   **Dimensions**: 1536 (text-embedding-3-small) or 3072 (text-embedding-3-large)
+*   **Metric**: Cosine
+
+#### Vector Record Structure
+
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| [id](file:///c:/Users/daiki/.gemini/antigravity/installation_id) | String | Unique ID (例: `word_take_001`) |
+| `values` | List[Float] | 単語の意味ベクトル (Embedding) |
+| `metadata` | Object | フィルタリングとUI表示用の属性データ |
+
+#### Metadata Schema Detail
+
+```json
+{
+  "word": "grab",
+  "pos": "verb",
+  "core_image": "素早く乱暴に掴む",
+  "nuance_vector": {
+    "formality": 2,  // 1(Slang) - 10(Academic)
+    "softness": 1,   // 1(Hard/Aggressive) - 10(Soft/Gentle)
+    "temperature": 8 // 1(Cold) - 10(Hot/Passion)
+  },
+  "contexts": ["casual", "argument", "urgency"], // Contextual Anchor用タグ
+  "negative_contexts": ["business", "formal_letter"], // グレーアウト用タグ
+  "example_sentence": "He grabbed my arm.",
+  "hex_color": "#FF4500", // イメージカラー (熱量/硬さを反映)
+  "synonym_group_id": "take_synonyms" // 類義語グループをまとめるID
+}
+```
+
+### 2.2 Relational / Document DB (Optional for Phase 1)
+
+Phase 1では、PineconeのMetadataと、ローカルのJSONデータで完結させます。
+将来的にユーザーデータや詳細コンテンツを管理する場合は、FirestoreまたはPostgreSQLを導入します。
+
+## 3. Nuance Spectrum ロジック仕様
+
+### ユーザー操作とデータ取得フロー
+
+1.  **Group Selection**: ユーザーが「掴む (take/get/grab...)」などのグループを選択。
+2.  **Slider Input**: ユーザーがスライダーを操作 (例: Formality = 8, Softness = 5)。
+3.  **Scoring & Filtering**:
+    *   フロントエンド（またはバックエンド）は、選択されたグループ(`synonym_group_id`)内の全単語候補を取得。
+    *   スライダーの値と、各単語の`nuance_vector`のユークリッド距離を計算。
+    *   距離が最も近い単語を「Primary Choice」としてハイライト。
+    *   距離が遠い単語や、現在のコンテキストタグに含まれる`negative_contexts`を持つ単語をグレーアウト/縮小表示。
+
+## 4. Phase 1 実装計画: 概念実証プロトタイプ
+
+### Step 1: データ生成パイプライン構築 (Python)
+GPT-4oを用いて、指定した類義語セット（例: Get/Receive/Obtain/Acquire）に対して、以下の構造化データを生成するスクリプトを作成する。
+*   各単語の定義、ニュアンス解説
+*   3軸パラメータ（Formality, Softness, Temperature）の数値化 (1-10)
+*   コンテキストタグ
+
+### Step 2: 静的プロトタイプ実装 (FlutterFlow / Web)
+API連携を行わず、生成したJSONデータをアプリ内にバンドルし、スライダー操作に伴うUIの変化（単語の切り替わり、色の変化）を実装する。
+*   **目標**: 「スライダーを動かすと、直感的に言葉のニュアンスの違いがわかる」体験の検証。
+
+### Step 3: レビューとフィードバック
+ユーザー（あなた）にプロトタイプを触ってもらい、ニュアンスのパラメータ設定やUIの挙動（アニメーション速度など）を調整する。
+
+---
+
+## User Review Required
+*   **スペクトル軸の定義**: 現在「Formality (フォーマル度)」と「Softness (柔らかさ)」を軸としていますが、英語学習においてより重要な軸があれば指摘ください。
+*   **ビジュアル表現**: 「熱量」や「硬さ」を色や形で表現する際、具体的なデザインイメージ（例: 暖色=情熱的、角張った形=硬い言葉）があれば共有ください。
